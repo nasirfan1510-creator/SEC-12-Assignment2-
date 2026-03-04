@@ -1,0 +1,43 @@
+# Database Setup Instructions
+
+## Step 1: Open MySQL
+
+Login to MySQL using your local credentials.
+
+## Step 2: Create Database
+
+Run the following SQL command:
+
+CREATE DATABASE taskmaster;
+
+## Step 3: Automatic Table Creation
+
+No manual table creation is required.
+
+When the server starts, Sequelize automatically creates:
+
+- Users table
+- Tasks table
+
+## Database Structure
+
+### Users Table
+- id
+- name
+- email 
+- createdAt
+- updatedAt
+
+### Tasks Table
+- id
+- title 
+- status (ENUM: 'pending', 'completed')
+- userId 
+- createdAt
+- updatedAt
+
+## Relationship
+
+- One User has many Tasks
+- One Task belongs to one User
+- On user deletion, related tasks are automatically deleted (CASCADE)
